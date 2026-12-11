@@ -1,0 +1,8 @@
+{"published":2000}
+16:27:11 {"lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655},"topic":"offers.updated","group":"offer-ingest"}
+16:27:13 {"lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655},"topic":"offers.updated","group":"offer-ingest"}
+16:27:16 {"lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655},"topic":"offers.updated","group":"offer-ingest"}
+16:27:19 {"lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655},"topic":"offers.updated","group":"offer-ingest"}
+16:27:22 {"lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655},"topic":"offers.updated","group":"offer-ingest"}
+16:27:25 {"lag":0,"partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0},"topic":"offers.updated","group":"offer-ingest"}
+burst of 2000 updates consumed in 14s (lag 0)

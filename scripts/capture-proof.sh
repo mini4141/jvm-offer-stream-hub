@@ -34,7 +34,7 @@ case "$phase" in
       echo "POST /orders -> $(curl -s -X POST "$ORDER_URL/orders" -H 'content-type: application/json' -d '{"offerId":7,"qty":2}')"
       echo "GET /orders/1 -> $(curl -s "$ORDER_URL/orders/1")"
       echo "orders.created on Kafka:"
-      docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders.created --from-beginning --max-messages 1 --timeout-ms 15000 2>/dev/null
+      MSYS_NO_PATHCONV=1 docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders.created --from-beginning --max-messages 1 --timeout-ms 15000 2>/dev/null
     } | tee "$P/logs/order-flow.txt"
     TEST_OUT="$P/tests" bash scripts/test-all.sh
     grep -E 'Tests run:|BUILD' "$P/tests/maven-verify.log" >"$P/logs/tests-java.txt"
@@ -42,7 +42,7 @@ case "$phase" in
     docker compose logs offer-service 2>/dev/null | grep -m3 '"logger_name":"hub' | cut -c1-400 >"$P/logs/structured-log-sample.txt" || true
     bash scripts/kind-demo.sh "$P/logs"
     shot "$P/logs/burst-lag.txt" "$P/screenshots/01-kafka-lag.png" "Kafka consumer lag during a 5,000-update burst"
-    node scripts/capture.mjs url "file://$ROOT/$P/tests/gatling-report/index.html" "$P/screenshots/02-latency.png"
+    node scripts/capture.mjs url "file:///$(pwd -W 2>/dev/null || pwd)/$P/tests/gatling-report/index.html" "$P/screenshots/02-latency.png"
     node scripts/capture.mjs url "https://github.com/mini4141/jvm-offer-stream-hub/actions" "$P/screenshots/03-ci.png"
     shot "$P/logs/actor-eviction.txt" "$P/screenshots/04-read-path.png" "Read path: Redis, actor, PostgreSQL"
     shot "$P/logs/order-flow.txt" "$P/screenshots/05-order-flow.png" "Order created and event on Kafka"

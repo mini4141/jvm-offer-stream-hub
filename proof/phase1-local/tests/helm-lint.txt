@@ -1,0 +1,6 @@
+==> Linting charts/offer-hub
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+helm template (local deps) ok
+helm template (cloud values) ok

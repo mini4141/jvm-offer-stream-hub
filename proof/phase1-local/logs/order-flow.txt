@@ -1,0 +1,5 @@
+# F3: order flow
+POST /orders -> {"id":1,"offerId":7,"qty":2,"price":60.16,"status":"CREATED","createdAt":"2026-12-11T09:27:53.578775382Z"}
+GET /orders/1 -> {"id":1,"offerId":7,"qty":2,"price":60.16,"status":"CREATED","createdAt":"2026-12-11T09:27:53.578775Z"}
+orders.created on Kafka:
+{"orderId":1,"price":60.16,"qty":2,"offerId":7}

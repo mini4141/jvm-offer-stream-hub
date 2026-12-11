@@ -1,0 +1,13 @@
+# F2: read sources for offer 7 (X-Source header)
+GET /offers/7 -> X-Source: redis
+GET /offers/7 -> X-Source: redis
+POST /admin/evict/7 -> {"evicted":true}
+GET /offers/7 (after eviction) -> X-Source: postgres
+GET /offers/7 -> X-Source: redis
+
+# offer-service log lines
+cache hit offer=7 source=redis
+cache hit offer=7 source=redis
+actor-eviction offer=7 actor stopped and redis key removed
+cache miss offer=7 source=postgres
+cache hit offer=7 source=redis

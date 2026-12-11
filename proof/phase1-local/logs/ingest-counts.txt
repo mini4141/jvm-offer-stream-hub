@@ -1,0 +1,2 @@
+offers rows in PostgreSQL:   2000
+history docs in MongoDB:     7000

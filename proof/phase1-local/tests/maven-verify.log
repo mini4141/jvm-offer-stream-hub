@@ -1,0 +1,190 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] jvm-offer-stream-hub                                               [pom]
+[INFO] offer-service                                                      [jar]
+[INFO] order-service                                                      [jar]
+[INFO] 
+[INFO] ----------------------< hub:jvm-offer-stream-hub >----------------------
+[INFO] Building jvm-offer-stream-hub 0.1.0                                [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------------------< hub:offer-service >--------------------------
+[INFO] Building offer-service 0.1.0                                       [2/3]
+[INFO]   from offer-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ offer-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ offer-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ offer-service ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] Copying 1 resource from ..\db to target\test-classes\db
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ offer-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ offer-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running hub.offer.OfferActorsTest
+16:28:18.919 [OfferActorsTest-akka.actor.default-dispatcher-3] INFO akka.event.slf4j.Slf4jLogger -- Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+16:28:19.615 [OfferActorsTest-akka.actor.default-dispatcher-6] INFO hub.offer.actors.OfferActors -- actor-eviction offer=1 actor stopped and redis key removed
+16:28:19.779 [OfferActorsTest-akka.actor.default-dispatcher-6] INFO akka.actor.CoordinatedShutdown -- Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.836 s -- in hub.offer.OfferActorsTest
+[INFO] Running hub.offer.OfferFlowTest
+16:28:20.179 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:28:20.190 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+16:28:20.350 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.3
+16:28:21.269 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+16:28:22.448 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+16:28:22.451 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+16:28:22.496 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15993 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+16:28:22.818 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Creating container for image: testcontainers/ryuk:0.13.0
+16:28:23.068 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+16:28:23.470 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Container testcontainers/ryuk:0.13.0 is starting: e2b7ac41dccf6e3ba6ac051a9e4266cedcd0ed4ad613b1cf93610201dfe26cb7
+16:28:24.644 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Container testcontainers/ryuk:0.13.0 started in PT1.8250258S
+16:28:24.666 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+16:28:24.667 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+16:28:24.669 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+16:28:24.671 [main] INFO tc.apache/kafka:4.0.0 -- Creating container for image: apache/kafka:4.0.0
+16:28:24.875 [main] INFO tc.apache/kafka:4.0.0 -- Container apache/kafka:4.0.0 is starting: dc4bdaef3060373415ec75c12821e8fed7d35ca299d11fc66f4cb0582cad4554
+16:28:32.474 [main] INFO tc.apache/kafka:4.0.0 -- Container apache/kafka:4.0.0 started in PT7.8012865S
+16:28:32.476 [main] INFO tc.mongo:7 -- Creating container for image: mongo:7
+16:28:32.607 [main] INFO tc.mongo:7 -- Container mongo:7 is starting: 9803b56ffa558b02cbd83e65ecc02212e8c72c1f6ee7d993829eedd6582d2088
+16:28:33.972 [main] INFO tc.mongo:7 -- Container mongo:7 started in PT1.4951857S
+16:28:33.972 [main] INFO tc.redis:7-alpine -- Creating container for image: redis:7-alpine
+16:28:34.200 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine is starting: db12ba78d4206dcf9d7d8ae7d66accd11e0b3cf248bd5536c7a4c535d1ef5d23
+16:28:35.058 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine started in PT1.0860026S
+16:28:35.059 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+16:28:35.495 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 68f15a636ce7109ad65f8a612756790ecf17b0f22fe9aa167ccd3c5c3ea9754d
+16:28:39.733 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT4.674127S
+16:28:39.734 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:51088/test?loggerLevel=OFF)
+16:28:39.743 [main] INFO org.testcontainers.ext.ScriptUtils -- Executing database script from db/schema.sql
+16:28:40.105 [main] INFO org.testcontainers.ext.ScriptUtils -- Executed database script from db/schema.sql in 361 ms.
+16:28:40.267 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [hub.offer.OfferFlowTest]: OfferFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:28:40.505 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration hub.offer.OfferServiceApplication for test class hub.offer.OfferFlowTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\ThinkPad\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 55.50 s -- in hub.offer.OfferFlowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ offer-service ---
+[INFO] 
+[INFO] --- spring-boot:3.4.5:repackage (repackage) @ offer-service ---
+[INFO] Replacing main artifact C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\1-jvm-offer-stream-hub\offer-service\target\offer-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\1-jvm-offer-stream-hub\offer-service\target\offer-service.jar.original
+[INFO] 
+[INFO] -------------------------< hub:order-service >--------------------------
+[INFO] Building order-service 0.1.0                                       [3/3]
+[INFO]   from order-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ order-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ order-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ order-service ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] Copying 1 resource from ..\db to target\test-classes\db
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ order-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ order-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running hub.order.OrderFlowTest
+16:29:22.044 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:29:22.059 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+16:29:22.169 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.3
+16:29:22.714 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+16:29:23.642 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+16:29:23.644 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+16:29:23.683 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15993 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+16:29:23.928 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Creating container for image: testcontainers/ryuk:0.13.0
+16:29:24.215 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+16:29:24.796 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Container testcontainers/ryuk:0.13.0 is starting: d5ff9fd981e6123e1d9c58171585990e7310c7b4d2aff47978093a20bd550ce8
+16:29:25.666 [main] INFO tc.testcontainers/ryuk:0.13.0 -- Container testcontainers/ryuk:0.13.0 started in PT1.7370945S
+16:29:25.691 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+16:29:25.691 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+16:29:25.693 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+16:29:25.695 [main] INFO tc.apache/kafka:4.0.0 -- Creating container for image: apache/kafka:4.0.0
+16:29:26.182 [main] INFO tc.apache/kafka:4.0.0 -- Container apache/kafka:4.0.0 is starting: a2b82ff6d5bb61a2c7ee31efb059070d6534f6503a7675eb885cbcfe07aa5a91
+16:29:33.216 [main] INFO tc.apache/kafka:4.0.0 -- Container apache/kafka:4.0.0 started in PT7.5214255S
+16:29:33.218 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+16:29:33.366 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 96045bdfc7a2ce6c27a6c463189c723d8a589947755ed39a4a329a98977cfaa8
+16:29:36.547 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT3.3290507S
+16:29:36.550 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:55322/test?loggerLevel=OFF)
+16:29:36.567 [main] INFO org.testcontainers.ext.ScriptUtils -- Executing database script from db/schema.sql
+16:29:37.151 [main] INFO org.testcontainers.ext.ScriptUtils -- Executed database script from db/schema.sql in 583 ms.
+16:29:37.368 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [hub.order.OrderFlowTest]: OrderFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:29:37.652 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration hub.order.OrderServiceApplication for test class hub.order.OrderFlowTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\ThinkPad\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.93 s -- in hub.order.OrderFlowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ order-service ---
+[INFO] 
+[INFO] --- spring-boot:3.4.5:repackage (repackage) @ order-service ---
+[INFO] Replacing main artifact C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\1-jvm-offer-stream-hub\order-service\target\order-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\1-jvm-offer-stream-hub\order-service\target\order-service.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for jvm-offer-stream-hub 0.1.0:
+[INFO] 
+[INFO] jvm-offer-stream-hub ............................... SUCCESS [  0.011 s]
+[INFO] offer-service ...................................... SUCCESS [01:09 min]
+[INFO] order-service ...................................... SUCCESS [ 45.014 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:55 min
+[INFO] Finished at: 2026-12-11T16:30:03+07:00
+[INFO] ------------------------------------------------------------------------

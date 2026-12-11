@@ -17,194 +17,187 @@
 [INFO] skip non existing resourceDirectory C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\1-jvm-offer-stream-hub\tests\gatling\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ offer-latency-test ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] <<< gatling:4.14.0:test (default-cli) < test-compile @ offer-latency-test <<<
 [INFO] 
 [INFO] 
 [INFO] --- gatling:4.14.0:test (default-cli) @ offer-latency-test ---
-[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/gatling/gatling-enterprise-plugin-commons/1.15.0/gatling-enterprise-plugin-commons-1.15.0.pom
-[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/gatling/gatling-enterprise-plugin-commons/1.15.0/gatling-enterprise-plugin-commons-1.15.0.pom (3.4 kB at 4.2 kB/s)
-[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/gatling/gatling-enterprise-plugin-commons/1.15.0/gatling-enterprise-plugin-commons-1.15.0.jar
-[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/gatling/gatling-enterprise-plugin-commons/1.15.0/gatling-enterprise-plugin-commons-1.15.0.jar (189 kB at 1.1 MB/s)
-[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/spotbugs/spotbugs-annotations/4.9.0/spotbugs-annotations-4.9.0.jar
-[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/spotbugs/spotbugs-annotations/4.9.0/spotbugs-annotations-4.9.0.jar (16 kB at 205 kB/s)
 [INFO] Running simulation hub.OfferReadSimulation.
-15:57:12,378 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.17
-15:57:12,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - No custom configurators were discovered as a service.
-15:57:12,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
-15:57:12,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
-15:57:12,393 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
-15:57:12,393 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
-15:57:12,409 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 10 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
-15:57:12,409 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
-15:57:12,409 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
-15:57:12,409 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
-15:57:12,409 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml]
-15:57:12,426 |-INFO in ConfigurationWatchList(mainURL=jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml] is not of type file
-15:57:12,568 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - <level> element is deprecated. Near [level] on line 12
-15:57:12,568 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - Please use "level" attribute within <logger> or <root> elements instead.
-15:57:12,677 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
-15:57:12,677 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
-15:57:12,696 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-15:57:12,865 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
-15:57:12,865 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - console in production environments, especially in high volume systems.
-15:57:12,865 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - See also https://logback.qos.ch/codes.html#slowConsole
-15:57:12,867 |-INFO in ch.qos.logback.classic.model.processor.LevelModelHandler - ROOT level set to WARN
-15:57:12,867 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
-15:57:12,868 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1b1473ab - End of configuration.
-15:57:12,870 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2f7c2f4f - Registering current configuration as safe fallback point
-15:57:12,870 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 461 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+16:30:21,266 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.17
+16:30:21,274 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - No custom configurators were discovered as a service.
+16:30:21,274 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+16:30:21,274 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+16:30:21,282 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+16:30:21,288 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+16:30:21,305 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 14 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+16:30:21,305 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:30:21,309 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:30:21,309 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+16:30:21,316 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml]
+16:30:21,337 |-INFO in ConfigurationWatchList(mainURL=jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:file:/C:/Users/ThinkPad/.m2/repository/io/gatling/gatling-maven-plugin/4.14.0/gatling-maven-plugin-4.14.0.jar!/logback.xml] is not of type file
+16:30:21,479 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - <level> element is deprecated. Near [level] on line 12
+16:30:21,479 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - Please use "level" attribute within <logger> or <root> elements instead.
+16:30:21,658 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+16:30:21,658 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+16:30:21,688 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+16:30:21,835 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+16:30:21,835 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - console in production environments, especially in high volume systems.
+16:30:21,835 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - See also https://logback.qos.ch/codes.html#slowConsole
+16:30:21,835 |-INFO in ch.qos.logback.classic.model.processor.LevelModelHandler - ROOT level set to WARN
+16:30:21,838 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+16:30:21,840 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1b1473ab - End of configuration.
+16:30:21,842 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2f7c2f4f - Registering current configuration as safe fallback point
+16:30:21,842 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1534f01b - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 533 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
 
 Simulation hub.OfferReadSimulation started...
 
 ========================================================================================================================
-2026-12-11 08:57:22 GMT                                                                               5s elapsed
+2026-12-11 09:30:32 GMT                                                                               4s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |       248 |       248 |         0
-> GET /offers/{id}                                                                   |       248 |       248 |         0
+> Global                                                                             |       245 |       245 |         0
+> GET /offers/{id}                                                                   |       245 |       245 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[#########                                                                                                       ] 8.27%
-          waiting:     2,752 / active:         0  / done:       248
+[#########|                                                                                                      ] 8.17%
+          waiting:     2,754 / active:         1  / done:       245
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:27 GMT                                                                              10s elapsed
+2026-12-11 09:30:37 GMT                                                                              10s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |       498 |       498 |         0
-> GET /offers/{id}                                                                   |       498 |       498 |         0
+> Global                                                                             |       495 |       495 |         0
+> GET /offers/{id}                                                                   |       495 |       495 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[##################                                                                                              ] 16.6%
-          waiting:     2,502 / active:         0  / done:       498
+[##################                                                                                              ] 16.5%
+          waiting:     2,505 / active:         0  / done:       495
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:32 GMT                                                                              15s elapsed
+2026-12-11 09:30:42 GMT                                                                              15s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |       747 |       747 |         0
-> GET /offers/{id}                                                                   |       747 |       747 |         0
+> Global                                                                             |       745 |       745 |         0
+> GET /offers/{id}                                                                   |       745 |       745 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[###########################|                                                                                    ] 24.9%
-          waiting:     2,252 / active:         1  / done:       747
+[###########################|                                                                                    ]24.83%
+          waiting:     2,254 / active:         1  / done:       745
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:37 GMT                                                                              20s elapsed
+2026-12-11 09:30:47 GMT                                                                              20s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |       998 |       998 |         0
-> GET /offers/{id}                                                                   |       998 |       998 |         0
+> Global                                                                             |       995 |       995 |         0
+> GET /offers/{id}                                                                   |       995 |       995 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[#####################################                                                                           ]33.27%
-          waiting:     2,002 / active:         0  / done:       998
+[#####################################|                                                                          ]33.17%
+          waiting:     2,004 / active:         1  / done:       995
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:42 GMT                                                                              25s elapsed
+2026-12-11 09:30:52 GMT                                                                              25s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     1,248 |     1,248 |         0
-> GET /offers/{id}                                                                   |     1,248 |     1,248 |         0
+> Global                                                                             |     1,245 |     1,245 |         0
+> GET /offers/{id}                                                                   |     1,245 |     1,245 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[##############################################|                                                                 ] 41.6%
-          waiting:     1,751 / active:         1  / done:     1,248
+[##############################################                                                                  ] 41.5%
+          waiting:     1,755 / active:         0  / done:     1,245
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:47 GMT                                                                              30s elapsed
+2026-12-11 09:30:57 GMT                                                                              30s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     1,498 |     1,498 |         0
-> GET /offers/{id}                                                                   |     1,498 |     1,498 |         0
+> Global                                                                             |     1,495 |     1,495 |         0
+> GET /offers/{id}                                                                   |     1,495 |     1,495 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[#######################################################                                                         ]49.93%
-          waiting:     1,502 / active:         0  / done:     1,498
+[#######################################################                                                         ]49.83%
+          waiting:     1,505 / active:         0  / done:     1,495
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:52 GMT                                                                              35s elapsed
+2026-12-11 09:31:02 GMT                                                                              35s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     1,748 |     1,748 |         0
-> GET /offers/{id}                                                                   |     1,748 |     1,748 |         0
+> Global                                                                             |     1,745 |     1,745 |         0
+> GET /offers/{id}                                                                   |     1,745 |     1,745 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[#################################################################                                               ]58.27%
-          waiting:     1,252 / active:         0  / done:     1,748
+[#################################################################|                                              ]58.17%
+          waiting:     1,254 / active:         1  / done:     1,745
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:57:57 GMT                                                                              40s elapsed
+2026-12-11 09:31:07 GMT                                                                              39s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     1,997 |     1,997 |         0
-> GET /offers/{id}                                                                   |     1,997 |     1,997 |         0
+> Global                                                                             |     1,995 |     1,995 |         0
+> GET /offers/{id}                                                                   |     1,995 |     1,995 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[##########################################################################                                      ]66.57%
-          waiting:     1,003 / active:         0  / done:     1,997
+[##########################################################################                                      ] 66.5%
+          waiting:     1,005 / active:         0  / done:     1,995
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:58:02 GMT                                                                              45s elapsed
+2026-12-11 09:31:12 GMT                                                                              44s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     2,248 |     2,248 |         0
-> GET /offers/{id}                                                                   |     2,248 |     2,248 |         0
+> Global                                                                             |     2,245 |     2,245 |         0
+> GET /offers/{id}                                                                   |     2,245 |     2,245 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[###################################################################################|                            ]74.93%
-          waiting:       751 / active:         1  / done:     2,248
+[###################################################################################|                            ]74.83%
+          waiting:       754 / active:         1  / done:     2,245
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:58:07 GMT                                                                              50s elapsed
+2026-12-11 09:31:17 GMT                                                                              50s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     2,498 |     2,498 |         0
-> GET /offers/{id}                                                                   |     2,498 |     2,498 |         0
+> Global                                                                             |     2,495 |     2,495 |         0
+> GET /offers/{id}                                                                   |     2,495 |     2,495 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[#############################################################################################                   ]83.27%
-          waiting:       502 / active:         0  / done:     2,498
+[#############################################################################################|                  ]83.17%
+          waiting:       504 / active:         1  / done:     2,495
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:58:12 GMT                                                                              55s elapsed
+2026-12-11 09:31:22 GMT                                                                              55s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     2,748 |     2,748 |         0
-> GET /offers/{id}                                                                   |     2,748 |     2,748 |         0
+> Global                                                                             |     2,745 |     2,745 |         0
+> GET /offers/{id}                                                                   |     2,745 |     2,745 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[######################################################################################################|         ] 91.6%
-          waiting:       251 / active:         1  / done:     2,748
+[######################################################################################################          ] 91.5%
+          waiting:       255 / active:         0  / done:     2,745
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:58:17 GMT                                                                              60s elapsed
+2026-12-11 09:31:27 GMT                                                                              59s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
-> Global                                                                             |     2,998 |     2,998 |         0
-> GET /offers/{id}                                                                   |     2,998 |     2,998 |         0
+> Global                                                                             |     2,995 |     2,995 |         0
+> GET /offers/{id}                                                                   |     2,995 |     2,995 |         0
 
 ---- read offers -------------------------------------------------------------------------------------------------------
-[############################################################################################################### ]99.93%
-          waiting:         2 / active:         0  / done:     2,998
+[############################################################################################################### ]99.83%
+          waiting:         5 / active:         0  / done:     2,995
 ========================================================================================================================
 
 
 ========================================================================================================================
-2026-12-11 08:58:17 GMT                                                                              60s elapsed
+2026-12-11 09:31:27 GMT                                                                              60s elapsed
 ---- Requests -----------------------------------------------------------------------|---Total---|-----OK----|----KO----
 > Global                                                                             |     3,000 |     3,000 |         0
 > GET /offers/{id}                                                                   |     3,000 |     3,000 |         0
@@ -221,14 +214,14 @@ Generating reports...
 ========================================================================================================================
 ---- Global Information -------------------------------------------------------------|---Total---|-----OK----|----KO----
 > request count                                                                      |     3,000 |     3,000 |         0
-> min response time (ms)                                                             |         4 |         4 |         -
-> max response time (ms)                                                             |       125 |       125 |         -
-> mean response time (ms)                                                            |         7 |         7 |         -
-> response time std deviation (ms)                                                   |         6 |         6 |         -
-> response time 50th percentile (ms)                                                 |         6 |         6 |         -
-> response time 75th percentile (ms)                                                 |         7 |         7 |         -
-> response time 95th percentile (ms)                                                 |        16 |        16 |         -
-> response time 99th percentile (ms)                                                 |        30 |        30 |         -
+> min response time (ms)                                                             |         3 |         3 |         -
+> max response time (ms)                                                             |       106 |       106 |         -
+> mean response time (ms)                                                            |         9 |         9 |         -
+> response time std deviation (ms)                                                   |         8 |         8 |         -
+> response time 50th percentile (ms)                                                 |         7 |         7 |         -
+> response time 75th percentile (ms)                                                 |         9 |         9 |         -
+> response time 95th percentile (ms)                                                 |        20 |        20 |         -
+> response time 99th percentile (ms)                                                 |        42 |        42 |         -
 > mean throughput (rps)                                                              |        50 |        50 |         -
 ---- Response Time Distribution ----------------------------------------------------------------------------------------
 > OK: t < 800 ms                                                                                          3,000   (100%)
@@ -237,12 +230,12 @@ Generating reports...
 > KO                                                                                                          0     (0%)
 ========================================================================================================================
 
-Reports generated, please open the following file: file:///C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/1-jvm-offer-stream-hub/tests/gatling/target/gatling/offerreadsimulation-20261211085716382/index.html
-Global: 95th percentile of response time is less than 100.0 : true (actual : 16.0)
+Reports generated, please open the following file: file:///C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/1-jvm-offer-stream-hub/tests/gatling/target/gatling/offerreadsimulation-20261211093025807/index.html
+Global: 95th percentile of response time is less than 100.0 : true (actual : 20.0)
 Global: count of failed events is 0.0 : true (actual : 0.0)
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
 [INFO] Total time:  01:17 min
-[INFO] Finished at: 2026-12-11T15:58:18+07:00
+[INFO] Finished at: 2026-12-11T16:31:29+07:00
 [INFO] ------------------------------------------------------------------------

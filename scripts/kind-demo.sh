@@ -5,7 +5,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$ROOT"
 LOG="${1:-proof/phase1-local/logs}"; mkdir -p "$LOG"
 CLUSTER=jvm-offer-stream-hub
-cleanup() { kill "${PF:-0}" 2>/dev/null || true; kind delete cluster --name "$CLUSTER" >/dev/null 2>&1 || true; }
+cleanup() { if [ -n "${PF:-}" ]; then kill "$PF" 2>/dev/null || true; fi; kind delete cluster --name "$CLUSTER" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 {
   kind create cluster --name "$CLUSTER" --wait 120s

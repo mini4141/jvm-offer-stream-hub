@@ -13,18 +13,18 @@ Creating cluster "jvm-offer-stream-hub" ...
  ✓ Installing StorageClass 💾
  • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
  ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
- • Ready after 14s 💚
+ • Ready after 15s 💚
 Set kubectl context to "kind-jvm-offer-stream-hub"
 You can now use your cluster with:
 
 kubectl cluster-info --context kind-jvm-offer-stream-hub
 
 Thanks for using kind! 😊
-Image: "jvm-offer-stream-hub/offer-service:0.1.0" with ID "sha256:49d9299ea0cfac46d66305b60027c5fa0c820025924b9bc0c68eace72ff2e9f8" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
-Image: "jvm-offer-stream-hub/order-service:0.1.0" with ID "sha256:13f17129678079ee861dabedaed55b0fdc047b00c59fefa43f678dd1352d5a5b" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
+Image: "jvm-offer-stream-hub/offer-service:0.1.0" with ID "sha256:7f9350023819fc3da8777906d7663be37e9191001a22f9a2141581df0d344114" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
+Image: "jvm-offer-stream-hub/order-service:0.1.0" with ID "sha256:febfd5512223947ff9a97af42e282826c58fff9d88312ff7f5b69125b82d31e3" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
 Release "hub" does not exist. Installing it now.
 NAME: hub
-LAST DEPLOYED: Fri Dec 11 16:00:51 2026
+LAST DEPLOYED: Fri Dec 11 16:33:04 2026
 NAMESPACE: default
 STATUS: deployed
 REVISION: 1
@@ -32,25 +32,26 @@ DESCRIPTION: Install complete
 TEST SUITE: None
 Waiting for deployment "kafka" rollout to finish: 0 of 1 updated replicas are available...
 deployment "kafka" successfully rolled out
-Waiting for deployment "mongo" rollout to finish: 0 of 1 updated replicas are available...
 deployment "mongo" successfully rolled out
 Waiting for deployment "offer-service" rollout to finish: 0 of 1 updated replicas are available...
 deployment "offer-service" successfully rolled out
 deployment "order-service" successfully rolled out
 deployment "postgres" successfully rolled out
 deployment "redis" successfully rolled out
-NAME                             READY   STATUS    RESTARTS      AGE     IP            NODE                                 NOMINATED NODE   READINESS GATES
-kafka-6fb96c899f-8wvwc           1/1     Running   0             3m      10.244.0.5    jvm-offer-stream-hub-control-plane   <none>           <none>
-mongo-6497f54f45-bsd52           1/1     Running   0             3m      10.244.0.9    jvm-offer-stream-hub-control-plane   <none>           <none>
-offer-service-76dd497b68-vlrng   1/1     Running   3 (83s ago)   3m      10.244.0.6    jvm-offer-stream-hub-control-plane   <none>           <none>
-order-service-76bf48f66c-qsvlp   1/1     Running   3 (90s ago)   2m59s   10.244.0.10   jvm-offer-stream-hub-control-plane   <none>           <none>
-postgres-7bd55d7456-d8ggg        1/1     Running   0             3m      10.244.0.8    jvm-offer-stream-hub-control-plane   <none>           <none>
-redis-5d85cc97f8-tr8g5           1/1     Running   0             3m      10.244.0.7    jvm-offer-stream-hub-control-plane   <none>           <none>
-16:03:54 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
-16:03:57 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
-16:04:00 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
-16:04:02 {"lag":0,"partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0},"topic":"offers.updated","group":"offer-ingest"}
-burst of 1000 updates consumed in 9s (lag 0)
+NAME                             READY   STATUS    RESTARTS       AGE     IP            NODE                                 NOMINATED NODE   READINESS GATES
+kafka-6fb96c899f-bhc68           1/1     Running   0              4m22s   10.244.0.9    jvm-offer-stream-hub-control-plane   <none>           <none>
+mongo-6497f54f45-7w4bn           1/1     Running   0              4m22s   10.244.0.6    jvm-offer-stream-hub-control-plane   <none>           <none>
+offer-service-c65cd5bb4-pggcf    1/1     Running   4 (87s ago)    4m22s   10.244.0.8    jvm-offer-stream-hub-control-plane   <none>           <none>
+order-service-6c7dc7d56c-7mrrz   1/1     Running   4 (105s ago)   4m22s   10.244.0.5    jvm-offer-stream-hub-control-plane   <none>           <none>
+postgres-7bd55d7456-t5h6j        1/1     Running   0              4m22s   10.244.0.10   jvm-offer-stream-hub-control-plane   <none>           <none>
+redis-5d85cc97f8-lgff8           1/1     Running   0              4m22s   10.244.0.7    jvm-offer-stream-hub-control-plane   <none>           <none>
+16:37:30 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
+16:37:33 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
+16:37:36 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
+16:37:39 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
+16:37:42 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
+16:37:45 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0},"lag":0}
+burst of 1000 updates consumed in 16s (lag 0)
 --- GET /offers/7
 HTTP/1.1 200 
 X-Source: redis

@@ -17,21 +17,21 @@ Started 2026-12-11. Cloud start time: not yet.
 - [x] F3 orders (REST price lookup, `orders.created` event)
 - [x] F4 Gatling read run (p95 16 ms against a 100 ms threshold)
 - [x] Unit and Testcontainers tests green, Helm chart lint, kind run
-- [ ] `scripts/capture-proof.sh phase1` run, proof index complete
-- [ ] CI green on `main`
-- [ ] `proof/phase1-local/screenshots/01-kafka-lag.png`, `02-latency.png`, `03-ci.png`
+- [x] `scripts/capture-proof.sh phase1` run (burst, counts, read path, orders, tests, kind), proof index complete
+- [x] CI green on `main`
+- [x] `proof/phase1-local/screenshots/01-kafka-lag.png`, `02-latency.png`, `03-ci.png`
 
 ## Requirement coverage (SPECS section 2)
-- [ ] Java services, Spring Boot, microservices
-- [ ] Kafka producers and consumers
-- [ ] Akka actors
-- [ ] SQL with JPA, PostgreSQL
-- [ ] MongoDB
-- [ ] Redis cache
-- [ ] Maven, CI/CD
-- [ ] Docker, Kubernetes, Helm
+- [x] Java services, Spring Boot, microservices
+- [x] Kafka producers and consumers
+- [x] Akka actors
+- [x] SQL with JPA, PostgreSQL
+- [x] MongoDB
+- [x] Redis cache
+- [x] Maven, CI/CD
+- [x] Docker, Kubernetes, Helm
 - [ ] Terraform on Azure, Event Hubs as Kafka
-- [ ] Load and latency measurement
+- [x] Load and latency measurement
 
 ## Phase 2: cloud (Azure)
 - [ ] `infra/` Terraform, `scripts/deploy.sh`, `scripts/destroy.sh`, `scripts/verify-destroyed.sh`
