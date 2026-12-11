@@ -43,4 +43,5 @@ Started 2026-12-11. Cloud start time: 2026-12-11T09:40:02Z (first Terraform appl
 - [x] `destroy.sh` run, `verify-destroyed.txt` clean (cloud alive 2026-12-11 09:40Z to 11:09Z)
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, README final, disk check against baseline
+- [x] `docs/PORTFOLIO.md`, README final
+- [x] Disk check 2026-12-11: free 33.7 GB vs baseline 35.3 GB (1.6 GB lower, inside the 2 GB margin); Docker back to 3 images, 10 volumes, no kind cluster; `~/.m2` back to 437 MB; build output and local state removed
