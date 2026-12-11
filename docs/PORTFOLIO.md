@@ -40,7 +40,7 @@ flowchart LR
 
 ## Results
 
-- A burst of 5,000 offer updates is consumed to lag 0 in about 16 s locally and 23 s through Event Hubs; the database ends with 2,000 offers and one history document per update (7,000 after seed plus burst).
+- A burst of 5,000 offer updates is consumed to lag 0 in about 21 s locally and 23 s through Event Hubs; the database ends with 2,000 offers and one history document per update (7,000 after seed plus burst).
 - Read latency, 50 requests per second for 60 s (3,000 requests, 0 failures): p95 20 ms on the local stack, p95 82 ms against the public AKS endpoint over the internet.
 - After an actor eviction the next read comes from PostgreSQL and repopulates Redis; the read after that is a Redis hit again.
 
