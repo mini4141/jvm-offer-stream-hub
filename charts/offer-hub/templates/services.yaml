@@ -1,0 +1,80 @@
+{{- $local := .Values.localDeps.enabled }}
+{{- range $name := list "offer-service" "order-service" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "hub.labels" $ | nindent 4 }}
+spec:
+  replicas: {{ $.Values.replicas }}
+  selector:
+    matchLabels: { app: {{ $name }} }
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+        {{- include "hub.labels" $ | nindent 8 }}
+    spec:
+      {{- if $.Values.imagePullSecret }}
+      imagePullSecrets: [{ name: {{ $.Values.imagePullSecret }} }]
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "hub.image" (dict "root" $ "name" $name) }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: KAFKA_BOOTSTRAP, value: {{ if $local }}"kafka:9092"{{ else }}{{ $.Values.config.kafkaBootstrap | quote }}{{ end }} }
+            - { name: CREATE_TOPICS, value: {{ if $local }}"true"{{ else }}{{ $.Values.config.createTopics | quote }}{{ end }} }
+            {{- if not $local }}
+            - { name: SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL, value: SASL_SSL }
+            - { name: SPRING_KAFKA_PROPERTIES_SASL_MECHANISM, value: PLAIN }
+            - name: SPRING_KAFKA_PROPERTIES_SASL_JAAS_CONFIG
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: kafka-jaas } }
+            - name: POSTGRES_URL
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: postgres-url } }
+            - name: POSTGRES_USER
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: postgres-user } }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: postgres-password } }
+            {{- else }}
+            - { name: POSTGRES_URL, value: "jdbc:postgresql://postgres:5432/offers" }
+            {{- end }}
+            {{- if eq $name "offer-service" }}
+            {{- if not $local }}
+            - name: MONGO_URI
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: mongo-uri } }
+            - name: REDIS_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $.Values.secretName }}, key: redis-password } }
+            {{- else }}
+            - { name: MONGO_URI, value: "mongodb://mongo:27017/offers" }
+            {{- end }}
+            - { name: REDIS_HOST, value: {{ if $local }}"redis"{{ else }}{{ $.Values.config.redisHost | quote }}{{ end }} }
+            - { name: REDIS_PORT, value: {{ if $local }}"6379"{{ else }}{{ $.Values.config.redisPort | quote }}{{ end }} }
+            - { name: REDIS_SSL, value: {{ if $local }}"false"{{ else }}{{ $.Values.config.redisSsl | quote }}{{ end }} }
+            {{- else }}
+            - { name: OFFER_SERVICE_URL, value: "http://offer-service:8080" }
+            {{- end }}
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 10
+          resources: {{- toYaml $.Values.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "hub.labels" $ | nindent 4 }}
+spec:
+  type: {{ $.Values.serviceType }}
+  selector: { app: {{ $name }} }
+  ports: [{ port: 80, targetPort: 8080 }]
+{{- end }}

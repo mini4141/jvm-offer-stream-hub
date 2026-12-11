@@ -1,0 +1,49 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: offer-service
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/offers}
+    username: ${POSTGRES_USER:offers}
+    password: ${POSTGRES_PASSWORD:offers}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/offers}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL:false}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    listener:
+      concurrency: 3
+    # Event Hubs: SPRING_KAFKA_PROPERTIES_SECURITY_PROTOCOL=SASL_SSL, SASL_MECHANISM=PLAIN, SASL_JAAS_CONFIG=...
+app:
+  create-topics: ${CREATE_TOPICS:true}
+logging:
+  structured:
+    format:
+      console: logstash
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

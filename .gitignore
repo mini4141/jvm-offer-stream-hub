@@ -1,0 +1,12 @@
+target/
+.local/
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+node_modules/
+.idea/
+*.class
+proof/ci/

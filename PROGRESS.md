@@ -1,0 +1,45 @@
+# Progress
+
+Started 2026-12-11. Cloud start time: not yet.
+
+## Disk baseline (before Phase 0, 2026-12-11)
+
+- Free on C: 35.3 GB. `docker system df`: 3 images 2.84 GB, 3 containers, 10 volumes 444 MB, build cache 0.
+- Containers: `roblox-trend-analytics-postgres-1`, `casebook-embeddings`, `casebook-vector-db`. Networks: bridge, host, none, kind, `casebook_default`, `roblox-trend-analytics_default`. Kind clusters: none.
+- Caches: `~/.m2` 437 MB; Playwright browsers already installed (this project reuses the installed Google Chrome, downloads none).
+
+## Phase 0: scaffold
+- [x] Layout per SPECS section 4, README, DECISIONS, AI_USAGE, .gitignore, .gitattributes, .env.example, CI workflow
+
+## Phase 1: local
+- [x] F1 offer ingest (Kafka to PostgreSQL, MongoDB history, Akka actor)
+- [x] F2 hot offer cache (Redis, actor, PostgreSQL read path)
+- [x] F3 orders (REST price lookup, `orders.created` event)
+- [x] F4 Gatling read run (p95 16 ms against a 100 ms threshold)
+- [x] Unit and Testcontainers tests green, Helm chart lint, kind run
+- [ ] `scripts/capture-proof.sh phase1` run, proof index complete
+- [ ] CI green on `main`
+- [ ] `proof/phase1-local/screenshots/01-kafka-lag.png`, `02-latency.png`, `03-ci.png`
+
+## Requirement coverage (SPECS section 2)
+- [ ] Java services, Spring Boot, microservices
+- [ ] Kafka producers and consumers
+- [ ] Akka actors
+- [ ] SQL with JPA, PostgreSQL
+- [ ] MongoDB
+- [ ] Redis cache
+- [ ] Maven, CI/CD
+- [ ] Docker, Kubernetes, Helm
+- [ ] Terraform on Azure, Event Hubs as Kafka
+- [ ] Load and latency measurement
+
+## Phase 2: cloud (Azure)
+- [ ] `infra/` Terraform, `scripts/deploy.sh`, `scripts/destroy.sh`, `scripts/verify-destroyed.sh`
+- [ ] `phase2-cloud/screenshots/01-cloud-latency.png`, `02-cloud-pods.png`
+- [ ] `phase2-cloud/logs/cloud-burst.txt`, `resources.txt`
+
+## Phase 3: destroy
+- [ ] `destroy.sh` run, `verify-destroyed.txt` clean
+
+## Phase 4: write-up
+- [ ] `docs/PORTFOLIO.md`, README final, disk check against baseline

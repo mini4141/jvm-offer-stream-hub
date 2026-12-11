@@ -1,0 +1,31 @@
+# Cloud defaults: external Event Hubs, PostgreSQL, Cosmos DB and Redis. Secrets come from the Secret `hub-secrets`
+# (created by scripts/deploy.sh from Key Vault) and are never part of the chart.
+image:
+  registry: ""            # e.g. myacr.azurecr.io (empty for kind-loaded images)
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+imagePullSecret: ""
+serviceType: LoadBalancer
+replicas: 1
+resources:
+  requests: { cpu: 100m, memory: 384Mi }
+  limits: { memory: 640Mi }
+# Non-secret settings
+config:
+  kafkaBootstrap: ""
+  createTopics: "false"
+  redisHost: ""
+  redisPort: "6380"
+  redisSsl: "true"
+# Names of keys expected in the Secret hub-secrets
+secretName: hub-secrets
+# Local stand-ins (kind): official upstream images, no Bitnami
+localDeps:
+  enabled: false
+  images:
+    kafka: apache/kafka:3.9.0
+    postgres: postgres:16-alpine
+    mongo: mongo:7
+    redis: redis:7-alpine
+schemaJob:
+  image: postgres:16-alpine

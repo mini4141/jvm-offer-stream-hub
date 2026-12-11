@@ -1,0 +1,6 @@
+apiVersion: v2
+name: offer-hub
+description: offer-service and order-service, with optional in-cluster Kafka, Postgres, MongoDB and Redis for kind
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
