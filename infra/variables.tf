@@ -10,5 +10,10 @@ variable "location" {
 
 variable "aks_vm_size" {
   type    = string
-  default = "Standard_B2s"
+  default = "Standard_FX2ms_v2" # the smallest size this subscription may use for AKS in southeastasia
+}
+
+variable "pg_sku_name" {
+  type    = string
+  default = "B_Standard_B1ms"
 }

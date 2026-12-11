@@ -14,6 +14,7 @@ spring:
   data:
     mongodb:
       uri: ${MONGO_URI:mongodb://localhost:27017/offers}
+      database: ${MONGO_DATABASE:offers}  # Cosmos DB connection strings carry no database name
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}

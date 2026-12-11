@@ -20,11 +20,11 @@ You can now use your cluster with:
 kubectl cluster-info --context kind-jvm-offer-stream-hub
 
 Thanks for using kind! 😊
-Image: "jvm-offer-stream-hub/offer-service:0.1.0" with ID "sha256:7f9350023819fc3da8777906d7663be37e9191001a22f9a2141581df0d344114" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
-Image: "jvm-offer-stream-hub/order-service:0.1.0" with ID "sha256:febfd5512223947ff9a97af42e282826c58fff9d88312ff7f5b69125b82d31e3" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
+Image: "jvm-offer-stream-hub/offer-service:0.1.0" with ID "sha256:310b6a79c7beaafe9947f90727e6fb8d3461788cac4b62ee615a43c3e9efae92" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
+Image: "jvm-offer-stream-hub/order-service:0.1.0" with ID "sha256:2fea8336bb5b99e0a16700a04e86b9a328a7dd39a7d33142cb8f32511f5a6f72" not yet present on node "jvm-offer-stream-hub-control-plane", loading...
 Release "hub" does not exist. Installing it now.
 NAME: hub
-LAST DEPLOYED: Fri Dec 11 16:33:04 2026
+LAST DEPLOYED: Fri Dec 11 18:19:32 2026
 NAMESPACE: default
 STATUS: deployed
 REVISION: 1
@@ -38,20 +38,21 @@ deployment "offer-service" successfully rolled out
 deployment "order-service" successfully rolled out
 deployment "postgres" successfully rolled out
 deployment "redis" successfully rolled out
-NAME                             READY   STATUS    RESTARTS       AGE     IP            NODE                                 NOMINATED NODE   READINESS GATES
-kafka-6fb96c899f-bhc68           1/1     Running   0              4m22s   10.244.0.9    jvm-offer-stream-hub-control-plane   <none>           <none>
-mongo-6497f54f45-7w4bn           1/1     Running   0              4m22s   10.244.0.6    jvm-offer-stream-hub-control-plane   <none>           <none>
-offer-service-c65cd5bb4-pggcf    1/1     Running   4 (87s ago)    4m22s   10.244.0.8    jvm-offer-stream-hub-control-plane   <none>           <none>
-order-service-6c7dc7d56c-7mrrz   1/1     Running   4 (105s ago)   4m22s   10.244.0.5    jvm-offer-stream-hub-control-plane   <none>           <none>
-postgres-7bd55d7456-t5h6j        1/1     Running   0              4m22s   10.244.0.10   jvm-offer-stream-hub-control-plane   <none>           <none>
-redis-5d85cc97f8-lgff8           1/1     Running   0              4m22s   10.244.0.7    jvm-offer-stream-hub-control-plane   <none>           <none>
-16:37:30 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
-16:37:33 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
-16:37:36 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
-16:37:39 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
-16:37:42 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"lag":1000}
-16:37:45 {"group":"offer-ingest","topic":"offers.updated","partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0},"lag":0}
-burst of 1000 updates consumed in 16s (lag 0)
+NAME                             READY   STATUS    RESTARTS      AGE    IP            NODE                                 NOMINATED NODE   READINESS GATES
+kafka-6fb96c899f-pt5tb           1/1     Running   0             4m1s   10.244.0.9    jvm-offer-stream-hub-control-plane   <none>           <none>
+mongo-6497f54f45-kvjzd           1/1     Running   0             4m1s   10.244.0.8    jvm-offer-stream-hub-control-plane   <none>           <none>
+offer-service-c65cd5bb4-dd5wp    1/1     Running   4 (88s ago)   4m1s   10.244.0.6    jvm-offer-stream-hub-control-plane   <none>           <none>
+order-service-6bf897c697-nzsp8   1/1     Running   4 (97s ago)   4m1s   10.244.0.7    jvm-offer-stream-hub-control-plane   <none>           <none>
+postgres-7bd55d7456-f2hvn        1/1     Running   0             4m1s   10.244.0.10   jvm-offer-stream-hub-control-plane   <none>           <none>
+redis-5d85cc97f8-6mhrd           1/1     Running   0             4m1s   10.244.0.5    jvm-offer-stream-hub-control-plane   <none>           <none>
+18:23:37 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
+18:23:40 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
+18:23:42 {"lag":1000,"partitions":{"offers.updated-0":390,"offers.updated-2":314,"offers.updated-1":296},"topic":"offers.updated","group":"offer-ingest"}
+18:23:45 {"lag":390,"partitions":{"offers.updated-0":390,"offers.updated-2":0,"offers.updated-1":0},"topic":"offers.updated","group":"offer-ingest"}
+18:23:47 {"lag":0,"partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0},"topic":"offers.updated","group":"offer-ingest"}
+burst of 1000 updates consumed in 10s (lag 0)
 --- GET /offers/7
 HTTP/1.1 200 
 X-Source: redis
+--- POST /orders (order-service calls offer-service by its Service name)
+HTTP 200

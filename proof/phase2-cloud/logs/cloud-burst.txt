@@ -1,0 +1,27 @@
+# seed 2,000 offers, then a burst of 5,000 updates through Event Hubs
+{"published":2000}
+17:45:04 {"topic":"offers.updated","group":"offer-ingest","lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655}}
+17:45:07 {"topic":"offers.updated","group":"offer-ingest","lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655}}
+17:45:10 {"topic":"offers.updated","group":"offer-ingest","lag":2000,"partitions":{"offers.updated-0":691,"offers.updated-2":654,"offers.updated-1":655}}
+17:45:13 {"topic":"offers.updated","group":"offer-ingest","lag":0,"partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0}}
+burst of 2000 updates consumed in 11s (lag 0)
+{"published":5000}
+17:45:15 {"topic":"offers.updated","group":"offer-ingest","lag":4999,"partitions":{"offers.updated-0":1732,"offers.updated-2":1627,"offers.updated-1":1640}}
+17:45:18 {"topic":"offers.updated","group":"offer-ingest","lag":4652,"partitions":{"offers.updated-0":1594,"offers.updated-2":1518,"offers.updated-1":1540}}
+17:45:21 {"topic":"offers.updated","group":"offer-ingest","lag":4652,"partitions":{"offers.updated-0":1594,"offers.updated-2":1518,"offers.updated-1":1540}}
+17:45:24 {"topic":"offers.updated","group":"offer-ingest","lag":3152,"partitions":{"offers.updated-0":1094,"offers.updated-2":1018,"offers.updated-1":1040}}
+17:45:27 {"topic":"offers.updated","group":"offer-ingest","lag":1652,"partitions":{"offers.updated-0":594,"offers.updated-2":518,"offers.updated-1":540}}
+17:45:30 {"topic":"offers.updated","group":"offer-ingest","lag":1652,"partitions":{"offers.updated-0":594,"offers.updated-2":518,"offers.updated-1":540}}
+17:45:33 {"topic":"offers.updated","group":"offer-ingest","lag":152,"partitions":{"offers.updated-0":94,"offers.updated-2":18,"offers.updated-1":40}}
+17:45:36 {"topic":"offers.updated","group":"offer-ingest","lag":0,"partitions":{"offers.updated-0":0,"offers.updated-2":0,"offers.updated-1":0}}
+burst of 5000 updates consumed in 23s (lag 0)
+# read path
+GET /offers/7 -> X-Source: redis
+GET /offers/7 -> X-Source: redis
+# order
+POST /orders -> {"timestamp":"2026-12-11T10:50:07.772+00:00","status":500,"error":"Internal Server Error","path":"/orders"}
+
+# Note: the POST /orders above returned HTTP 500 in the cloud. Cause: the chart pointed order-service at
+# http://offer-service:8080 but the Kubernetes Service listens on port 80. Fixed in charts/offer-hub (OFFER_SERVICE_URL
+# http://offer-service) and verified on kind (proof/phase1-local/logs/kind-helm.txt, POST /orders HTTP 200).
+# The cloud stack was destroyed before a second cloud run, to stay inside the 2-hour window.

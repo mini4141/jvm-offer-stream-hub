@@ -8,7 +8,15 @@ date -u +%Y-%m-%dT%H:%M:%SZ >"$ROOT/.local/cloud-start.txt"
 
 # 1. infrastructure
 tf init -input=false
-tf apply -auto-approve -input=false -var "subscription_id=$SUB"
+# Some subscriptions refuse the smallest PostgreSQL SKU in a region: try the next one (each retry only creates what is missing).
+applied=""
+for sku in ${PG_SKUS:-GP_Standard_D2ds_v4 GP_Standard_D2s_v3 B_Standard_B1ms B_Standard_B2s}; do
+  echo "terraform apply with PostgreSQL SKU $sku"
+  # a server whose creation was refused is dropped asynchronously; wait so the next try does not collide with it
+  while az postgres flexible-server list -g "$RG" --subscription "$SUB" --query "[?state=='Dropping'].name" -o tsv 2>/dev/null | grep -q .; do sleep 10; done
+  if tf apply -auto-approve -input=false -var "subscription_id=$SUB" -var "pg_sku_name=$sku"; then applied=1; break; fi
+done
+[ -n "$applied" ] || { echo "terraform apply failed for every PostgreSQL SKU" >&2; exit 1; }
 out() { tf output -raw "$1"; }
 ACR="$(out acr_name)"; LOGIN="$(out acr_login_server)"; KV="$(out key_vault)"; AKS="$(out aks_name)"
 
@@ -16,9 +24,10 @@ ACR="$(out acr_name)"; LOGIN="$(out acr_login_server)"; KV="$(out key_vault)"; A
 ACR_PW="$(out acr_admin_password)"
 echo "$ACR_PW" | docker login "$LOGIN" -u "$(out acr_admin_username)" --password-stdin
 mvn_cmd -q -B -DskipTests package
+TAG="0.1.0-$(date -u +%H%M%S)"   # unique per deploy so nodes never reuse a cached image
 for m in offer-service order-service; do
-  docker build -q --build-arg MODULE=$m -t "$LOGIN/jvm-offer-stream-hub/$m:0.1.0" .
-  docker push -q "$LOGIN/jvm-offer-stream-hub/$m:0.1.0"
+  docker build -q --build-arg MODULE=$m -t "$LOGIN/jvm-offer-stream-hub/$m:$TAG" .
+  docker push -q "$LOGIN/jvm-offer-stream-hub/$m:$TAG"
 done
 
 # 3. cluster credentials and secrets (read back from Key Vault)
@@ -35,7 +44,7 @@ kubectl create secret docker-registry acr-pull --dry-run=client -o yaml --docker
 # 4. Helm (the pre-install hook Job applies db/schema.sql)
 cp db/schema.sql charts/offer-hub/schema.sql
 helm upgrade --install hub charts/offer-hub --wait --timeout 12m \
-  --set image.registry="$LOGIN" --set imagePullSecret=acr-pull \
+  --set image.registry="$LOGIN" --set image.tag="$TAG" --set imagePullSecret=acr-pull \
   --set config.kafkaBootstrap="$(out kafka_bootstrap)" --set config.redisHost="$(out redis_host)"
 
 # 5. public endpoints

@@ -1,6 +1,6 @@
 # Progress
 
-Started 2026-12-11. Cloud start time: not yet.
+Started 2026-12-11. Cloud start time: 2026-12-11T09:40:02Z (first Terraform apply).
 
 ## Disk baseline (before Phase 0, 2026-12-11)
 
@@ -30,16 +30,17 @@ Started 2026-12-11. Cloud start time: not yet.
 - [x] Redis cache
 - [x] Maven, CI/CD
 - [x] Docker, Kubernetes, Helm
-- [ ] Terraform on Azure, Event Hubs as Kafka
+- [x] Terraform on Azure, Event Hubs as Kafka
 - [x] Load and latency measurement
 
 ## Phase 2: cloud (Azure)
-- [ ] `infra/` Terraform, `scripts/deploy.sh`, `scripts/destroy.sh`, `scripts/verify-destroyed.sh`
-- [ ] `phase2-cloud/screenshots/01-cloud-latency.png`, `02-cloud-pods.png`
-- [ ] `phase2-cloud/logs/cloud-burst.txt`, `resources.txt`
+- [x] `infra/` Terraform, `scripts/deploy.sh`, `scripts/destroy.sh`, `scripts/verify-destroyed.sh`
+- [x] `phase2-cloud/screenshots/01-cloud-latency.png`, `02-cloud-pods.png`
+- [x] `phase2-cloud/logs/cloud-burst.txt`, `resources.txt`
+- Partial: `POST /orders` returned 500 in the cloud (chart used port 8080 for a Service on port 80). Fixed in the chart and verified on kind; no second cloud run (2-hour window).
 
 ## Phase 3: destroy
-- [ ] `destroy.sh` run, `verify-destroyed.txt` clean
+- [x] `destroy.sh` run, `verify-destroyed.txt` clean (cloud alive 2026-12-11 09:40Z to 11:09Z)
 
 ## Phase 4: write-up
 - [ ] `docs/PORTFOLIO.md`, README final, disk check against baseline

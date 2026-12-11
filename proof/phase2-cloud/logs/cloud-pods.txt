@@ -1,0 +1,14 @@
+NAME                              STATUS   ROLES    AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+aks-default-15567833-vmss000000   Ready    <none>   37m   v1.36.6   <IP>    <none>        Ubuntu 24.04.5 LTS   6.8.0-1074-azure (amd64)   containerd://2.3.7-6
+
+NAME                                 READY   STATUS    RESTARTS   AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
+pod/offer-service-647989c9b5-v42jw   1/1     Running   0          7m19s   <IP>   aks-default-15567833-vmss000000   <none>           <none>
+pod/order-service-8f85b5675-rkvmq    1/1     Running   0          7m19s   <IP>   aks-default-15567833-vmss000000   <none>           <none>
+
+NAME                    TYPE           CLUSTER-IP    EXTERNAL-IP    PORT(S)        AGE   SELECTOR
+service/kubernetes      ClusterIP      <IP>      <none>         443/TCP        39m   <none>
+service/offer-service   LoadBalancer   <IP>   <IP>   80:31137/TCP   22m   app=offer-service
+service/order-service   LoadBalancer   <IP>   <IP>   80:30583/TCP   22m   app=order-service
+
+NAME	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART          	APP VERSION
+hub 	default  	3       	2026-12-11 17:44:22.9187559 +0700 +07	deployed	offer-hub-0.1.0	0.1.0      

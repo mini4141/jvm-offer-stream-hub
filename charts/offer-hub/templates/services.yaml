@@ -54,7 +54,7 @@ spec:
             - { name: REDIS_PORT, value: {{ if $local }}"6379"{{ else }}{{ $.Values.config.redisPort | quote }}{{ end }} }
             - { name: REDIS_SSL, value: {{ if $local }}"false"{{ else }}{{ $.Values.config.redisSsl | quote }}{{ end }} }
             {{- else }}
-            - { name: OFFER_SERVICE_URL, value: "http://offer-service:8080" }
+            - { name: OFFER_SERVICE_URL, value: "http://offer-service" }
             {{- end }}
           startupProbe:
             httpGet: { path: /actuator/health/liveness, port: 8080 }

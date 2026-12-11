@@ -19,3 +19,17 @@ Each line: artifact, what it proves.
 - `phase1-local/logs/helm-lint.txt`, `kind-helm.txt`: chart lint and the kind run
 - `phase1-local/logs/structured-log-sample.txt`: JSON logs to stdout
 - `phase1-local/tests/`: Maven log, JUnit XML, Gatling log and HTML report
+
+## Phase 2: cloud (Azure, southeastasia, 2026-12-11)
+
+- `phase2-cloud/screenshots/01-cloud-latency.png`: Gatling report against the public AKS endpoint, p95 82 ms against a 500 ms threshold, 0 failures
+- `phase2-cloud/screenshots/02-cloud-pods.png`: AKS node, pods, LoadBalancer services, Helm release
+- `phase2-cloud/screenshots/03-cloud-burst.png`: 2,000 seed and 5,000 update bursts through Event Hubs consumed to lag 0 (11 s and 23 s), Redis-served reads. The `POST /orders` there returned HTTP 500 (chart port bug, see the note in the log); fixed afterwards and verified on kind
+- `phase2-cloud/screenshots/04-cloud-resources.png`, `resources.txt`: the deployed resources
+- `phase2-cloud/logs/cloud-burst.txt`, `cloud-pods.txt`, `aks.txt`: raw output (subscription ids, tenant ids and IP addresses redacted)
+- `phase2-cloud/tests/`: Gatling log and report from the cloud run
+
+## Phase 3: destroy
+
+- `phase3-destroy/verify-destroyed.txt`: resource group gone and no AKS, Event Hubs, PostgreSQL, Cosmos DB, Redis, registry or public IP left (exit 0)
+- `phase3-destroy/destroy.txt`: Terraform reported 25 resources destroyed

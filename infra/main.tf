@@ -94,7 +94,7 @@ resource "azurerm_postgresql_flexible_server" "pg" {
   version                       = "16"
   administrator_login           = "offeradmin"
   administrator_password        = random_password.pg.result
-  sku_name                      = "B_Standard_B1ms"
+  sku_name                      = var.pg_sku_name
   storage_mb                    = 32768
   backup_retention_days         = 7
   geo_redundant_backup_enabled  = false
@@ -143,9 +143,6 @@ resource "azurerm_cosmosdb_account" "cosmos" {
   geo_location {
     location          = var.location
     failover_priority = 0
-  }
-  backup {
-    type = "Periodic"
   }
 }
 

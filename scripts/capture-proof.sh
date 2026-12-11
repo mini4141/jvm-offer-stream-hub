@@ -50,6 +50,17 @@ case "$phase" in
     bash scripts/dev-down.sh
     ;;
   phase2)
-    echo "phase2 capture is added with the cloud scripts" >&2; exit 1 ;;
+    P=proof/phase2-cloud; mkdir -p "$P"/{screenshots,logs,tests}
+    source scripts/cloud-lib.sh; az_check
+    redact() { sed -E "s/$SUB/<SUBSCRIPTION_ID>/g; s/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<ID>/g; s/[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}/<IP>/g; s/(password|key|secret)[^ ,]*/\\1<REDACTED>/Ig"; }
+    { az resource list -g "$RG" --subscription "$SUB" --query '[].{name:name,type:type,location:location,sku:sku.name}' -o table; echo; tf output; } 2>&1 | redact >"$P/resources.txt"
+    { kubectl get nodes -o wide; echo; kubectl get pods,svc -o wide; echo; helm list; } 2>&1 | redact >"$P/logs/cloud-pods.txt"
+    az aks show -g "$RG" --subscription "$SUB" -n "$(tf output -raw aks_name)" --query '{name:name,version:kubernetesVersion,vmSize:agentPoolProfiles[0].vmSize,nodes:agentPoolProfiles[0].count,state:powerState.code}' -o yaml 2>&1 | redact >"$P/logs/aks.txt"
+    sed -E 's#http://[0-9.]+#http://<IP>#g' "$P/logs/cloud-burst.txt" >"$P/logs/cloud-burst.tmp" && mv "$P/logs/cloud-burst.tmp" "$P/logs/cloud-burst.txt"
+    shot "$P/logs/cloud-burst.txt" "$P/screenshots/03-cloud-burst.png" "Cloud: burst through Event Hubs, read path and order on AKS"
+    node scripts/capture.mjs url "file:///$(pwd -W 2>/dev/null || pwd)/$P/tests/gatling-report/index.html" "$P/screenshots/01-cloud-latency.png"
+    shot "$P/logs/cloud-pods.txt" "$P/screenshots/02-cloud-pods.png" "Cloud: AKS node, pods and services"
+    shot "$P/resources.txt" "$P/screenshots/04-cloud-resources.png" "Cloud: deployed resources (Terraform)"
+    ;;
   *) echo "unknown phase" >&2; exit 1 ;;
 esac

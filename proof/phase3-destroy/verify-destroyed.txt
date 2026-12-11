@@ -1,0 +1,9 @@
+ok   resource group rg-jvm-offer-stream-hub does not exist
+ok   no AKS tagged Project=jvm-offer-stream-hub
+ok   no Event Hubs tagged Project=jvm-offer-stream-hub
+ok   no PostgreSQL tagged Project=jvm-offer-stream-hub
+ok   no Cosmos DB tagged Project=jvm-offer-stream-hub
+ok   no Redis tagged Project=jvm-offer-stream-hub
+ok   no Container Registry tagged Project=jvm-offer-stream-hub
+ok   no Public IP tagged Project=jvm-offer-stream-hub
+ok   no resource tagged Project=jvm-offer-stream-hub

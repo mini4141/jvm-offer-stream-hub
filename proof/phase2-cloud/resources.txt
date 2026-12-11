@@ -1,0 +1,21 @@
+Name                      Location       Sku
+------------------------  -------------  ----------------
+acrjvmofferly28m          southeastasia  Basic
+redis-jvm-offer-ly28m     southeastasia
+kv-offer-ly28m            southeastasia
+evh-jvm-offer-ly28m       southeastasia  Standard
+psql-jvm-offer-ly28m      southeastasia  Standard_D2ds_v4
+aks-jvm-offer-stream-hub  southeastasia  Base
+cosmos-jvm-offer-ly28m    southeastasia
+
+acr_admin_password<REDACTED> = <sensitive>
+acr_admin_username = "acrjvmofferly28m"
+acr_login_server = "acrjvmofferly28m.azurecr.io"
+acr_name = "acrjvmofferly28m"
+aks_name = "aks-jvm-offer-stream-hub"
+cosmos_account = "cosmos-jvm-offer-ly28m"
+kafka_bootstrap = "evh-jvm-offer-ly28m.servicebus.windows.net:9093"
+key<REDACTED> = "kv-offer-ly28m"
+postgres_host = "psql-jvm-offer-ly28m.postgres.database.azure.com"
+redis_host = "redis-jvm-offer-ly28m.redis.cache.windows.net"
+resource_group = "rg-jvm-offer-stream-hub"

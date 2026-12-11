@@ -18,5 +18,11 @@ trap cleanup EXIT
   wait_http http://localhost:18080/actuator/health 60
   OFFER_URL=http://localhost:18080 bash scripts/burst.sh 1000 500
   echo "--- GET /offers/7"; curl -si http://localhost:18080/offers/7 | grep -E "^HTTP|X-Source|price"
+  kubectl port-forward svc/order-service 18081:80 >/dev/null 2>&1 & PF2=$!
+  wait_http http://localhost:18081/actuator/health 60
+  echo "--- POST /orders (order-service calls offer-service by its Service name)"
+  curl -sS -w '\nHTTP %{http_code}\n' -X POST http://localhost:18081/orders -H 'content-type: application/json' -d '{"offerId":7,"qty":2}' || true
+  kubectl logs deploy/order-service --tail=5 | cut -c1-300
+  kill "$PF2" 2>/dev/null || true
 } 2>&1 | grep -v '^{' | tee "$LOG/kind-helm.txt"
 test "${PIPESTATUS[0]}" -eq 0
